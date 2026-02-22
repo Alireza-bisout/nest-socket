@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client</title>
+    <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"
+        integrity="sha384-kzavj5fiMwLKzzD1f8S7TeoVIEi7uKHvbTA3ueZkrzYq75pNQUiUi6Dy98Q3fxb0" crossorigin="anonymous">
+        </script>
+    <script src="./channel.js"></script>
+    <script src="./group.js"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="avatar">ع</div>
+            <div>
+                <div id="group-name" style="font-weight: bold;">گروه تستی</div>
+                <div id="username" style="font-size: 0.8rem; color: #d1d5db;">شما، علی، رضا</div>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <!-- chats -->
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="msg-input" placeholder="پیام..." autocomplete="off">
+
+            <button class="btn-action btn-send" id="btn-send" title="ارسال پیام">⬆️</button>
+        </div>
+    </div>
+
+
+    <script src="./index.js"></script>
+
+</body>
+
+</html>

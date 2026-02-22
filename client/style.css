@@ -1,0 +1,141 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #e5e5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 450px;
+    height: 85vh;
+    background-color: #e5ded8;
+    /* رنگ پس‌زمینه شبیه واتس‌اپ */
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.chat-header {
+    background-color: #075e54;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #ccc;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: #555;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ساختار ردیف هر پیام برای تنظیم سمت راست یا چپ */
+.message-row {
+    display: flex;
+    width: 100%;
+}
+
+/* پیام‌های من (فرستنده) - در RTL میره سمت چپ */
+.message-row.sent {
+    justify-content: flex-end;
+}
+
+/* پیام‌های طرف مقابل (گیرنده) - در RTL میمونه سمت راست */
+.message-row.received {
+    justify-content: flex-start;
+}
+
+/* حباب اصلی پیام */
+.bubble {
+    max-width: 75%;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+    word-wrap: break-word;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* استایل حباب فرستنده */
+.message-row.sent .bubble {
+    background-color: #dcf8c6;
+    color: #000;
+    border-bottom-left-radius: 2px;
+}
+
+/* استایل حباب گیرنده */
+.message-row.received .bubble {
+    background-color: #ffffff;
+    color: #000;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-input-area {
+    display: flex;
+    padding: 10px;
+    background-color: #f0f0f0;
+    gap: 10px;
+    align-items: center;
+}
+
+.chat-input-area input {
+    flex-grow: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    outline: none;
+    font-size: 0.95rem;
+}
+
+.btn-action {
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: transform 0.1s;
+}
+
+.btn-action:active {
+    transform: scale(0.95);
+}
+
+.btn-send {
+    background-color: #128C7E;
+}
+
+.btn-receive {
+    background-color: #3b82f6;
+}
